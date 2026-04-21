@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(curl -s \"https://archive.org/advancedsearch.php?q=subject%3A%28pop%29+mediatype%3Aaudio&fl[]=identifier&fl[]=title&rows=3&output=json\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"https://archive.org/advancedsearch.php?q=collection%3Anetlabels+ambient&fl[]=identifier&fl[]=title&rows=3&output=json\")",
+      "Bash(curl -s \"https://archive.org/advancedsearch.php?q=subject%3A%28pop%29+mediatype%3Aaudio+collection%3A\\(netlabels+OR+audio_music\\)&fl[]=identifier&fl[]=title&fl[]=creator&rows=5&sort[]=downloads+desc&output=json\")",
+      "Bash(curl -s \"https://archive.org/metadata/Alternatives1-ZeroficationInthemix/files\")",
+      "Bash(curl -s \"https://archive.org/metadata/Alternatives1-ZeroficationInthemix\")",
+      "Bash(python3 -c \" import json,sys d=json.load\\(sys.stdin\\) files=d.get\\('files',[]\\) print\\(f'Total files: {len\\(files\\)}'\\) for f in files: name=f.get\\('name',''\\) if any\\(name.lower\\(\\).endswith\\(x\\) for x in ['.mp3','.ogg','.flac','.m4a']\\): print\\(repr\\(name\\), f.get\\('source'\\)\\) \")",
+      "Bash(curl -s \"https://archive.org/metadata/ca200_cjazz\")",
+      "Bash(python3 -c \" import json,sys d=json.load\\(sys.stdin\\) files=d.get\\('files',[]\\) print\\(f'Total files: {len\\(files\\)}'\\) for f in files[:20]: name=f.get\\('name',''\\) print\\(repr\\(name\\), f.get\\('source'\\)\\) \")",
+      "Bash(curl -s \"https://archive.org/metadata/pn037\")",
+      "Bash(python3 -c \" import json,sys d=json.load\\(sys.stdin\\) files=d.get\\('files',[]\\) print\\(f'Total files: {len\\(files\\)}'\\) for f in files: n=f.get\\('name',''\\) if any\\(n.lower\\(\\).endswith\\(x\\) for x in ['.mp3','.ogg','.zip']\\): print\\(repr\\(n\\), f.get\\('source'\\)\\) \")",
+      "Bash(python3 *)",
+      "Bash(curl -s \"https://archive.org/advancedsearch.php?q=\\(collection%3Anetlabels+OR+collection%3Aaudio_music\\)+pop+mediatype%3Aaudio&fl[]=identifier&fl[]=title&fl[]=creator&rows=5&sort[]=downloads+desc&output=json\")"
+    ]
+  }
+}
